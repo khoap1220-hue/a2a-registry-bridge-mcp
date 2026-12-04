@@ -27,12 +27,14 @@ Claude Desktop, Cursor, Windsurf, and VS Code speak **MCP** natively rather than
 
 ### Option 1: 1-Click `.mcpb` Bundle (Claude Desktop)
 
-Download [`a2a-registry-bridge-mcp.mcpb`](https://github.com/khoap1220-hue/a2a-registry-bridge-mcp/releases/download/v1.0.0/a2a-registry-bridge-mcp.mcpb) from the [v1.0.0 Release](https://github.com/khoap1220-hue/a2a-registry-bridge-mcp/releases/tag/v1.0.0) (or browse the interactive hub at [khoaphan.dev/a2a-iq/](https://khoaphan.dev/a2a-iq/)) and double-click to install in Claude Desktop. Zero virtualenvs or external packages required.
+Download [`a2a-registry-bridge-mcp.mcpb`](https://github.com/khoap1220-hue/a2a-registry-bridge-mcp/releases/latest/download/a2a-registry-bridge-mcp.mcpb) from the [v1.0.0 Release](https://github.com/khoap1220-hue/a2a-registry-bridge-mcp/releases/tag/v1.0.0) (or browse the interactive hub at [khoaphan.dev/a2a-iq/](https://khoaphan.dev/a2a-iq/)) and double-click to install in Claude Desktop. Zero virtualenvs or external packages required.
 
-### Option 2: `pip` / `uvx` / MCP Client Config (Cursor, Windsurf, VS Code)
+### Option 2: Zero-Install `uvx` Prebuilt Wheel & MCP Client Config (Cursor, Windsurf, VS Code)
 
 ```bash
-pip install git+https://github.com/khoap1220-hue/a2a-registry-bridge-mcp.git
+# Instant zero-dependency CLI & stdio MCP server via prebuilt wheel
+uvx --from https://github.com/khoap1220-hue/a2a-registry-bridge-mcp/releases/latest/download/a2a_registry_bridge_mcp-1.0.0-py3-none-any.whl a2a-registry-bridge-mcp selftest
+claude mcp add a2a-registry-bridge -- uvx --from https://github.com/khoap1220-hue/a2a-registry-bridge-mcp/releases/latest/download/a2a_registry_bridge_mcp-1.0.0-py3-none-any.whl a2a-registry-bridge-mcp-server
 ```
 
 ```json
