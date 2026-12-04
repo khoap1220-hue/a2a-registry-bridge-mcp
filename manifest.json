@@ -1,0 +1,111 @@
+{
+  "manifest_version": "0.3",
+  "name": "a2a-registry-bridge-mcp",
+  "display_name": "A2A v1.0.1 <-> MCP Registry Bridge & Ed25519 Signer",
+  "version": "1.0.0",
+  "description": "Zero-dependency bidirectional A2A v1.0.1 <-> MCP bridge, global registry discovery & pure-Python RFC 8032 Ed25519 + RFC 8785 JCS AgentCard signer.",
+  "long_description": "Connect Claude Desktop, Cursor, Windsurf, and VS Code directly to the A2A v1.0.1 ecosystem with zero pip dependencies. Discover A2A agents across global registries with offline seed fallback, inspect remote HTTPS AgentCards behind an SSRF DNS-pinning guard, verify and sign RFC 8032 Ed25519 + RFC 8785 JCS agent-card.json and jwks.json bundles in pure Python, enforce S4-REJECT-005 ProtoJSON compliance, and translate schemas bidirectionally between MCP tools/list and A2A AgentSkill[].",
+  "author": {
+    "name": "Khoa Phan",
+    "email": "khoa@khoaphan.dev",
+    "url": "https://khoaphan.dev/services/?ref=mcpb-a2a-registry-bridge-mcp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khoap1220-hue/a2a-registry-bridge-mcp"
+  },
+  "homepage": "https://khoaphan.dev/a2a-iq/",
+  "documentation": "https://khoaphan.dev/a2a-iq/",
+  "support": "https://github.com/khoap1220-hue/a2a-registry-bridge-mcp/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": [
+    "a2a",
+    "agent2agent",
+    "mcp",
+    "mcpb",
+    "ed25519",
+    "jcs",
+    "jwks",
+    "json-rpc",
+    "zero-dependencies"
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "tools": [
+    {
+      "name": "a2a_search_registries",
+      "description": "Search live Global A2A Registries (`api.a2a-registry.org` and `a2aregistry.org` via concurrent IPv4-first HTTPS probes with built-in offline curated seed catalog fallback) filtered by keyword `query`, `skill_tag`, or `verified_only`."
+    },
+    {
+      "name": "a2a_inspect_remote_agent",
+      "description": "SSRF-guarded (`ipaddress` DNS-pinned, refusing loopback/private/link-local/CGNAT/metadata IPs) inspector for any public HTTPS domain or AgentCard URL. Verifies RFC 8032 Ed25519 JWS signatures in pure Python and audits `S4-REJECT-005` ProtoJSON compliance."
+    },
+    {
+      "name": "a2a_scaffold_signed_card",
+      "description": "Generate a deployment-ready A2A bundle (`/.well-known/agent-card.json` strict v1.0.1 ProtoJSON, legacy `/.well-known/agent.json` v0.3 projection, and `/.well-known/jwks.json`) signed in memory with pure-Python RFC 8032 Ed25519 + RFC 8785 JCS."
+    },
+    {
+      "name": "a2a_mcp_tools_to_skills",
+      "description": "Deterministically translate an MCP `tools/list` JSON array into A2A v1.0.1 `AgentSkill[]` definitions preserving tags, input/output MIME modes, and canonical JSON invocation examples."
+    },
+    {
+      "name": "a2a_skills_to_mcp_tools",
+      "description": "Reverse bridge: convert any A2A `AgentCard`'s `skills[]` and `supportedInterfaces` into valid MCP `Tool[]` JSON Schema 2020-12 definitions and gateway route bindings."
+    },
+    {
+      "name": "a2a_build_jsonrpc_envelope",
+      "description": "Build & validate strict A2A v1.0.1 JSON-RPC 2.0 request envelopes (`SendMessage`, `GetTask`, `CancelTask`, `ListTasks`), flagging `v0.3 -> v1.0.1` breaking changes with optional SSRF-guarded bounded HTTPS `POST` probe."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "discover-a2a-agents-for-task",
+      "description": "Search Global A2A Registries for verified remote agents matching a task, then inspect their Ed25519 JWS signatures and ProtoJSON compliance.",
+      "arguments": [
+        "task_goal",
+        "skill_tag"
+      ],
+      "text": "Search Global A2A Registries for `${arguments.task_goal}` (skill_tag: `${arguments.skill_tag}`), inspect top HTTPS candidates with `a2a_inspect_remote_agent`, and build a dry-run `SendMessage` envelope."
+    },
+    {
+      "name": "generate-signed-agent-card",
+      "description": "Convert MCP tools into A2A v1.0.1 skills and generate an Ed25519 + RFC 8785 JCS signed `agent-card.json` + `jwks.json` deployment bundle.",
+      "arguments": [
+        "agent_name",
+        "endpoint_url",
+        "description"
+      ],
+      "text": "Scaffold a signed A2A v1.0.1 `agent-card.json`, legacy `agent.json`, and `jwks.json` bundle for `${arguments.agent_name}` at `${arguments.endpoint_url}` (${arguments.description})."
+    },
+    {
+      "name": "bridge-remote-a2a-agent-to-mcp",
+      "description": "Inspect a remote HTTPS A2A agent, verify its Ed25519 JWS signature, and convert its skills into MCP `Tool[]` JSON Schema 2020-12 definitions.",
+      "arguments": [
+        "target_url",
+        "tool_prefix"
+      ],
+      "text": "Inspect remote A2A agent `${arguments.target_url}` with `a2a_inspect_remote_agent`, convert its skills via `a2a_skills_to_mcp_tools` (prefix: `${arguments.tool_prefix}`), and output a `SendMessage` JSON-RPC 2.0 template."
+    }
+  ],
+  "server": {
+    "type": "python",
+    "entry_point": "a2a_bridge_launcher.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "-B",
+        "${__dirname}/a2a_bridge_launcher.py"
+      ]
+    }
+  }
+}
