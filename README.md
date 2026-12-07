@@ -12,6 +12,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981" alt="MIT License" /></a>
 </p>
 
+[![MCP Guard: Verified](https://img.shields.io/badge/MCP_Guard-Verified-00c853?logo=shield&logoColor=white)](https://github.com/khoap1220-hue/mcp-tool-guard)
+
+> 🛡️ **Security Audited by [mcp-tool-guard](https://github.com/khoap1220-hue/mcp-tool-guard)** — scan your own Claude Code / Cursor / MCP configs offline in 1 second.
+
 **`a2a-registry-bridge-mcp`** (`v1.0.0`) is a **zero-dependency (`dependencies = []`, 100% Python >= 3.10 stdlib)** bidirectional **A2A `v1.0.1` <-> MCP Bridge**, Global A2A Multi-Registry Discovery client, and **Pure-Python RFC 8032 Ed25519 + RFC 8785 JCS `AgentCard` Signer/Verifier** packaged as a 1-click `.mcpb` desktop bundle.
 
 Claude Desktop, Cursor, Windsurf, and VS Code speak **MCP** natively rather than **A2A `v1.0.1`**, and existing `"a2a"` registry entries ship without self-contained `.mcpb` desktop bundles. `a2a-registry-bridge-mcp` bridges both ecosystems out of the box in `< 50ms` cold-boot latency with zero `pip` or C-extension install friction:
